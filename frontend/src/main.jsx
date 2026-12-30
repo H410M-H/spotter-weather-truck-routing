@@ -73,7 +73,7 @@ function Dialog({open,title,onClose,children}){
 
 function App(){
  const [form,setForm]=useState(defaults);
- const [data,setData]=useState(null); const [sel,setSel]=useState(0); const [hour,setHour]=useState(0);
+ const [data,setData]=useState(null); const [sel,setSel]=useState(0); const [hour,setHour]=useState(0); const [playing,setPlaying]=useState(false);
  const [loading,setLoading]=useState(false); const [err,setErr]=useState('');
  const [pick,setPick]=useState(null); const [pins,setPins]=useState({origin:null,destination:null});
  const [dialog,setDialog]=useState(null); const [toasts,setToasts]=useState([]);
@@ -121,6 +121,10 @@ function App(){
      .bindPopup(`<b>Mile ${c.mile} — ${esc(c.risk)}</b><br/>ETA ${new Date(c.eta).toLocaleString()}<br/>Wind ${c.weather.wind_mph.toFixed(0)} mph · Rain ${c.weather.rain_in_hr.toFixed(2)} in/hr · Snow ${c.weather.snow_in_hr.toFixed(2)} in/hr<br/>${esc(c.reasons.join('; '))}`)});
    mapRef.current.fitBounds(L.latLngBounds(r.geometry),{padding:[30,30]});
  },[data,sel,hour]);
+ useEffect(()=>{ if(!playing||!data)return;
+   const t=setInterval(()=>setHour(h=>h>=48?0:h+1),700);
+   return ()=>clearInterval(t); },[playing,data]);
+ function setHourManual(h){ setPlaying(false); setHour(h); }
 
  const set=(k,v)=>{setForm(f=>({...f,[k]:v}));
    if(k==='origin'||k==='destination')setPins(p=>({...p,[k]:null}))};
@@ -138,7 +142,7 @@ function App(){
      body:JSON.stringify({origin:place('origin'),destination:place('destination'),departure:new Date(form.departure).toISOString(),
        load_weight_lb:+form.load_weight_lb,checkpoint_spacing_miles:+form.checkpoint_spacing_miles,cargo_type:form.cargo})});
      const j=await res.json(); if(!res.ok)throw new Error(j.error||`Request failed (${res.status})`);
-     setData(j); setSel(j.recommended_route_id??0); setHour(0);
+     setData(j); setSel(j.recommended_route_id??0); setHour(0); setPlaying(false);
      const rec={origin:form.origin,destination:form.destination,at:Date.now()};
      setRecent(prev=>{const next=[rec,...prev.filter(x=>x.origin!==rec.origin||x.destination!==rec.destination)].slice(0,5);
        try{localStorage.setItem('spotter-recent',JSON.stringify(next))}catch(_){} return next});
@@ -146,7 +150,7 @@ function App(){
      setTimeout(()=>resultsRef.current?.scrollIntoView({behavior:'smooth',block:'start'}),80);
    }catch(x){ setErr(String(x.message||x)); toast('Routing failed — check places and retry','bad'); }
    setLoading(false); }
- function reset(){ setForm(defaults()); setData(null); setSel(0); setHour(0); setErr(''); setLoading(false);
+ function reset(){ setForm(defaults()); setData(null); setSel(0); setHour(0); setPlaying(false); setErr(''); setLoading(false);
    setPick(null); setPins({origin:null,destination:null});
    if(layerRef.current){layerRef.current.remove();layerRef.current=null}
    if(mapRef.current)mapRef.current.setView(...DEFAULT_VIEW); toast('Reset to Chicago → St. Louis defaults'); }
@@ -211,12 +215,22 @@ function App(){
   </form>
 
   <section className="panel slider" aria-label="Forecast heatmap controls">
+   <div className="heat-head">
+    <button type="button" className={playing?'playbtn playing':'playbtn'} disabled={!data}
+      aria-pressed={playing} aria-controls="hour"
+      aria-label={playing?'Pause heatmap animation':'Play heatmap animation, 0 to 48 hours'}
+      title={data?(playing?'Pause heatmap animation':'Play heatmap animation'):'Run a route first to play the heatmap'}
+      onClick={()=>setPlaying(p=>!p)}>
+      <span aria-hidden="true">{playing?'⏸':'▶'}</span> {playing?'Pause heatmap':'Play heatmap'}</button>
+    <span className="heat-status" role="status" aria-live="polite">
+      {data?(playing?`Playing · +${hour}h of 48h`:`Paused · +${hour}h of 48h`):'Run a route, then press Play'}</span>
+   </div>
    <label htmlFor="hour">Weather heatmap forecast: <b>+{hour}h</b> (0–48h)
-    <input id="hour" type="range" min="0" max="48" value={hour} onChange={e=>setHour(+e.target.value)}
+    <input id="hour" type="range" min="0" max="48" value={hour} onChange={e=>setHourManual(+e.target.value)}
       aria-valuetext={`${hour} hours from departure`}/></label>
-   <div className="minirow">{[0,6,12,24,48].map(h=><button key={h} type="button" className="mini" onClick={()=>setHour(h)}>+{h}h</button>)}</div>
+   <div className="minirow">{[0,6,12,24,48].map(h=><button key={h} type="button" className="mini" onClick={()=>setHourManual(h)}>+{h}h</button>)}</div>
    <div className="legend">{RISK_LABELS.map((l,i)=><span key={l}><i style={{background:COLORS[i]}}></i>{l}</span>)}</div>
-   {!data&&<p className="muted">Run a route to light up the corridor heatmap, then drag the slider to see risk evolve.</p>}
+   {!data&&<p className="muted">Run a route to light up the corridor heatmap, then press Play or drag the slider to see risk evolve.</p>}
   </section>
   <div id="map" className={pick?'picking':''} role="application" aria-label="Route map. Use Pick origin or Pick destination, then click the map to place a pin."></div>
 
@@ -266,7 +280,7 @@ function App(){
    <li><b>Set departure, goods type and load.</b> Cargo presets fill a sensible load (editable) and show planning advisories.</li>
    <li><b>Compare 3 routes.</b> Weather is sampled every 10/25/50 miles at the truck's ETA for each checkpoint.</li>
    <li><b>Recommendation is safety-first:</b> fewest Severe/No-Travel miles, then fewest High miles, lowest average risk, shortest time.</li>
-   <li><b>Drag the 0–48h slider</b> to see corridor risk evolve; click any checkpoint for wind/rain/snow and reasons.</li></ol>
+   <li><b>Press ▶ Play heatmap</b> (or drag the 0–48h slider) to see corridor risk evolve; click any checkpoint for wind/rain/snow and reasons.</li></ol>
    <p>Keyboard: Ctrl/⌘+Enter search · Alt+R reset · Esc cancel/close · ↑↓ + Enter in place suggestions.</p></Dialog>
   <Dialog open={dialog==='risk'} title="Risk guide (brief-exact)" onClose={()=>setDialog(null)}>
    <div className="table"><table><thead><tr><th>Risk</th><th>Wind</th><th>Rain</th><th>Snow</th></tr></thead><tbody>
