@@ -256,7 +256,8 @@ function App(){
    You get 3 routes ranked safety-first, weather at every checkpoint ETA, and a 0–48h corridor heatmap.</p>
    <button type="button" onClick={()=>setDialog('how')}>See how Spotter works</button></section>}
 
-  <footer>Routing: OSRM · Geocoding: Nominatim · Weather: Open-Meteo · Backend: Django · Frontend: React + Leaflet.
+  <footer><div className="credit">Built by Hassaan Azam · Spotter Full Stack Developer assessment — Weather-Aware Truck Routing (React + Django)</div>
+   Routing: OSRM · Geocoding: Nominatim · Weather: Open-Meteo · Frontend: React + Leaflet.
    Cargo notes are planning advisories only — brief wind/rain/snow + load scoring is unchanged.</footer>
 
   <div className="toasts" aria-live="polite">{toasts.map(t=><div key={t.id} className={`toast ${t.kind}`}>{t.msg}</div>)}</div>

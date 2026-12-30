@@ -1,12 +1,12 @@
 *{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,sans-serif;background:#0b1220;color:#e5edf7}
 .wrap{max-width:1180px;margin:auto;padding:24px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:16px;top:16px;background:#0ea5e9;color:#fff;padding:8px 12px;border-radius:8px;z-index:99}
-.hero{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:start}
+.hero{display:flex;flex-direction:column;justify-content:center;gap:14px;align-items:center;text-align:center}
 header h1{margin:0;font-size:40px}header p{color:#9fb3c8;margin:6px 0}
-.steps{display:flex;gap:8px;flex-wrap:wrap}.steps span{background:#121c2e;border:1px solid #22314d;border-radius:99px;padding:5px 11px;font-size:13px;color:#c7d6e8}
-.headbtns{display:flex;gap:8px;flex-wrap:wrap}
+.steps{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}.steps span{background:#121c2e;border:1px solid #22314d;border-radius:99px;padding:5px 11px;font-size:13px;color:#c7d6e8}
+.headbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .panel{background:#121c2e;border:1px solid #22314d;border-radius:14px;padding:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:14px 0}
-.lanes{align-items:center}.lanes strong{color:#9fb3c8;font-size:13px}
+.lanes{align-items:center;justify-content:center;text-align:center}.lanes strong{color:#9fb3c8;font-size:13px}
 .chip{background:#1e293b;border:1px solid #2b3d5c;font-weight:600;padding:8px 12px;font-size:13px;border-radius:99px}
 .chip:hover{border-color:#38bdf8}.chip.recent{border-style:dashed}
 .planner{align-items:start}
@@ -46,7 +46,7 @@ td,th{padding:8px;border-bottom:1px solid #22314d;text-align:left;font-size:13px
 tbody tr:hover{background:#14223a}tr.selrow{background:#16304f}
 .rec{font-size:18px}.alert{background:#3a2410;border:1px solid #b45309;color:#fde68a;border-radius:12px;padding:12px 14px}
 .empty{display:block}.empty h2{margin-top:0}
-footer{color:#7d90a8;margin:24px 0;line-height:1.5}
+footer{color:#7d90a8;margin:24px 0;line-height:1.6;text-align:center}footer .credit{color:#c7d6e8;font-weight:600}
 .toasts{position:fixed;right:18px;bottom:18px;z-index:100;display:flex;flex-direction:column;gap:8px;max-width:min(360px,90vw)}
 .toast{background:#14532d;color:#dcfce7;border:1px solid #22c55e;border-radius:12px;padding:12px 14px;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:rise .25s ease}
 .toast.bad{background:#450a0a;border-color:#ef4444;color:#fee2e2}
