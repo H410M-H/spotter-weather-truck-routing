@@ -12,3 +12,8 @@ button:disabled{opacity:.6}.err{color:#f87171;width:100%}
 .badge{color:#111;padding:2px 8px;border-radius:99px;font-weight:700;font-size:12px}
 .table{overflow:auto}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #22314d;text-align:left;font-size:13px}
 .rec{font-size:18px}footer{color:#7d90a8;margin:24px 0}
+button.pick{background:#1e293b;border:1px solid #2b3d5c;font-weight:600;padding:8px 10px;font-size:13px}
+button.pick.active{background:#b45309;border-color:#f59e0b}
+button.reset{background:#334155}
+.hint{color:#fbbf24;width:100%;margin:0}
+#map.picking{cursor:crosshair;outline:2px solid #f59e0b}
