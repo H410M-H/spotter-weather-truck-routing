@@ -4,7 +4,9 @@ React + Django assessment app: 3 route options (OSRM), weather sampled every 10/
 Backend: `python -m venv .venv && .venv/bin/pip install -r requirements.txt && .venv/bin/python manage.py runserver`
 Frontend: `cd frontend && npm install && npm run dev` (proxies /api to Django :8000)
 Tests: `.venv/bin/python manage.py test`
-## Deploy (Vercel)
+## Deploy (Syncbay)
+Dockerfile (multi-stage React build + Django/gunicorn) + `syncbay.json` (port 8000, health `/api/health/`). Create project from this private repo in Syncbay dashboard, production branch `main`.
+## Deploy (Vercel, fallback)
 Django runs as a serverless function (`api/index.py`), React builds to `frontend/dist`; see `vercel.json`. No API keys required (OSRM/Nominatim/Open-Meteo).
 ## API
 `POST /api/routes/` {origin, destination, departure, load_weight_lb, checkpoint_spacing_miles} · `GET /api/health/`
