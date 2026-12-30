@@ -5,8 +5,8 @@ Backend: `python -m venv .venv && .venv/bin/pip install -r requirements.txt && .
 Frontend: `cd frontend && npm install && npm run dev` (proxies /backend to Django :8000)
 Tests: `.venv/bin/python manage.py test`
 ## Deploy (Syncbay)
-Dockerfile (multi-stage React build + Django/gunicorn) + `syncbay.json` (port 8000, health `/backend/health/`). Create project from this private repo in Syncbay dashboard, production branch `main`.
+Dockerfile (multi-stage React build + Django/gunicorn) + `syncbay.json` (port 8000, health `/backend/health` (slashless: Syncbay edge strips trailing slashes)). Create project from this private repo in Syncbay dashboard, production branch `main`.
 ## Deploy (Vercel, fallback)
 Django runs as a serverless function (`api/index.py`), React builds to `frontend/dist`; see `vercel.json`. No API keys required (OSRM/Nominatim/Open-Meteo).
 ## API
-`POST /backend/routes/` {origin, destination, departure, load_weight_lb, checkpoint_spacing_miles} · `GET /backend/health/`
+`POST /backend/routes` {origin, destination, departure, load_weight_lb, checkpoint_spacing_miles} · `GET /backend/health`

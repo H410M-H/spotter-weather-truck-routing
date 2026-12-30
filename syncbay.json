@@ -1,1 +1,1 @@
-{"version":1,"name":"spotter-weather-truck-routing","port":8000,"healthCheckPath":"/backend/health/","databases":[],"variables":[]}
+{"version":1,"name":"spotter-weather-truck-routing","port":8000,"healthCheckPath":"/backend/health","databases":[],"variables":[]}

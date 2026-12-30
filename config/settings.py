@@ -7,6 +7,7 @@ MIDDLEWARE=["django.middleware.common.CommonMiddleware","whitenoise.middleware.W
 ROOT_URLCONF="config.urls"
 DATABASES={}
 USE_TZ=True
+APPEND_SLASH=False  # edge strips trailing slashes; never redirect API calls
 DEFAULT_AUTO_FIELD="django.db.models.BigAutoField"
 
 import pathlib
