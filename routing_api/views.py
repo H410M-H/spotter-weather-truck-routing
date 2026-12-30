@@ -55,8 +55,10 @@ def routes(request):
                 "avg_risk":round(risk_sum/max(1,len(enriched)),2),
                 "max_risk":LEVELS[max((c["risk_index"] for c in enriched),default=0)]}})
         rec=recommend(out)
+        # cargo_type is context/advisory only; brief risk scoring is unchanged.
         return JsonResponse({"origin":origin,"destination":dest,"departure":departure.isoformat(),
-            "load_weight_lb":load,"checkpoint_spacing_miles":spacing,"routes":out,
+            "load_weight_lb":load,"checkpoint_spacing_miles":spacing,
+            "cargo_type":str(body.get("cargo_type") or "general"),"routes":out,
             "recommended_route_id":rec,"heatmap":heatmap,
             "recommendation_reason":"Fewest Severe/No-Travel miles, then fewest High miles, lowest average risk, shortest travel time."})
     except Exception as e:
