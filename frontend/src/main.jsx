@@ -22,7 +22,7 @@ function App(){
    mapRef.current.fitBounds(L.latLngBounds(r.geometry),{padding:[30,30]});
  },[data,sel,hour]);
  async function submit(e){ e.preventDefault(); setLoading(true); setErr('');
-   try{ const res=await fetch('/api/routes/',{method:'POST',headers:{'Content-Type':'application/json'},
+   try{ const res=await fetch('/backend/routes/',{method:'POST',headers:{'Content-Type':'application/json'},
      body:JSON.stringify({...form,load_weight_lb:+form.load_weight_lb,checkpoint_spacing_miles:+form.checkpoint_spacing_miles,departure:new Date(form.departure).toISOString()})});
      const j=await res.json(); if(!res.ok) throw new Error(j.error||res.status);
      setData(j); setSel(j.recommended_route_id??0);
